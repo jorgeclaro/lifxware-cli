@@ -2,7 +2,7 @@
 	"name": "lifxware-cli",
 	"description": "Example of CLI using LIFXware library",
 	"author": "Jorge Claro <jmc.claro@gmail.com>",
-	"license": "MIT",
+	"license": "SEE LICENSE IN LICENCE",
 	"type": "module",
 	"main": "src/cli.ts",
 	"dependencies": {
