@@ -8,8 +8,8 @@
 	"dependencies": {
 		"@inquirer/prompts": "7.10.1",
 		"cli-simple-table": "1.1.1",
-		"lifxware": "0.2.0",
-		"lodash": "4.17.21"
+		"lifxware": "0.3.0",
+		"lodash": "4.18.1"
 	},
 	"scripts": {
 		"cli": "npx tsx src/cli.ts",
@@ -23,12 +23,14 @@
 	},
 	"devDependencies": {
 		"@eslint/json": "0.14.0",
+		"@eslint/markdown": "6.6.0",
 		"@types/node": "24.10.1",
-		"@typescript-eslint/eslint-plugin": "8.46.4",
-		"@typescript-eslint/parser": "8.46.4",
+		"@typescript-eslint/eslint-plugin": "8.77.0",
+		"@typescript-eslint/parser": "8.77.0",
 		"eslint": "9.39.1",
+		"globals": "15.15.0",
 		"tsx": "4.20.6",
 		"typescript": "5.9.3",
-		"vitest": "^3.0.0"
+		"vitest": "4.1.12"
 	}
 }

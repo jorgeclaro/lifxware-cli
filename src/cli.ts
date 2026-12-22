@@ -2,6 +2,8 @@ import SimpleTable from 'cli-simple-table';
 import { select } from '@inquirer/prompts';
 import { Client, ClientEvents } from 'lifxware';
 import { Light } from 'lifxware/dist/light';
+import type { LightHevCycleState } from 'lifxware/dist/packets/hev/hev';
+import type { RelayPowerState } from 'lifxware/dist/packets/relay/relay';
 import { colorMenu, hevCycleMenu, labelMenu, lightsMenu, powerMenu, relayIndexMenu, waveformMenu } from './menus';
 
 const client = new Client({
@@ -144,7 +146,7 @@ async function mainMenu() {
 			try {
 				const light = (await lightsMenu(client, true))[0];
 				const relayIndex = await relayIndexMenu();
-				const state = await light.getRelayPower(relayIndex);
+				const state = await light.getRelayPower(relayIndex) as RelayPowerState;
 				console.info(`Relay ${state.relayIndex}: ${state.level > 0 ? 'on' : 'off'} (level: ${state.level})`);
 			} catch (err) {
 				console.error(err);
@@ -167,7 +169,7 @@ async function mainMenu() {
 		case 'GetHevCycle':
 			try {
 				const light = (await lightsMenu(client, true))[0];
-				const state = await light.getHevCycle();
+				const state = await light.getHevCycle() as LightHevCycleState;
 				console.info(`HEV cycle — duration: ${state.durationS}s, remaining: ${state.remainingS}s, last power: ${state.lastPower ? 'on' : 'off'}`);
 			} catch (err) {
 				console.error(err);
